@@ -1,0 +1,96 @@
+.meetVideoContainer {
+    position: relative;
+    height: 100vh;
+    background: rgb(239, 240, 244);
+}
+
+.meetUserVideo {
+    position: absolute;
+    bottom: 10vh;
+    height: 20vh;
+    width: auto;
+    left: 3vh;
+    border-radius: 20px;
+}
+
+.buttonContainers {
+    position: absolute;
+    width: 100vw;
+    bottom: 0;
+    text-align: center;
+}
+
+.buttonContainers svg {
+    font-size: 2.5rem;
+}
+.conferenceView {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+    height: calc(100vh - 150px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.conferenceView video {
+    width: 100%;
+    max-height: 40vh;
+    border-radius: 12px;
+    background-color: #000;
+    object-fit: cover;
+}
+
+
+/* .conferenceView { 
+
+    display: flex;
+    
+    padding: 10px;
+    gap: 10px;
+}
+
+.conferenceView  video {
+    width: 40vw;
+    height: 20vh;
+    min-width: 30vw;
+    border-radius: 10px;
+} */
+
+.chatRoom {
+    position: absolute;
+    height: 90vh;
+    margin: 2vh;
+    right: 0;
+    background: rgb(217, 222, 224);
+    border-radius: 10px;
+    width: 30vw;
+    padding-inline: 25px;
+}
+
+.chatContainer {
+    position: relative;
+    height: 100%;
+
+}
+
+
+.chattingArea {
+    position: absolute;
+    bottom: 1vh;
+    display: flex;
+
+  gap: 10px;
+  width: 100%;
+}
+
+.chattingArea .MuiTextField-root {
+  flex: 1; /* makes it stretch nicely */
+}
+
+.chattingArea .MuiButton-root {
+  height: 50x; /* matches MUI TextField default height */
+}
