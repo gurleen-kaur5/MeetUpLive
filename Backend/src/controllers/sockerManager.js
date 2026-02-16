@@ -1,16 +1,15 @@
 import { Server } from "socket.io";
 
- // connections = {
- //     "/room1": ["A123", "B456"],
- //     "/room2": ["C789"]
- // };
+// connections = {
+//     "/room1": ["A123", "B456"],
+//     "/room2": ["C789"]
+// };
 
 let connections = {};   // keeps track of rooms and which socket IDs are inside
 let timeOnline = {};    // keeps track of when a socket (user) joined
 let messages = {};      // stores chat messages per room
 
-
-export const connectToSocket = (server)=>{
+export const connectToSocket = (server)=> {
     const io = new Server(server, {
         cors: {
             origin: "*",  // allowed URL
@@ -19,7 +18,8 @@ export const connectToSocket = (server)=>{
             credentials: true                // if you use cookies/auth
         }
     });
-    io.on("connection", (socket)=>{
+
+    io.on("connection", (socket)=> {
         console.log("USER CONNECTED")
         // When a user joins a call (room)
         socket.on("join-call", (path)=>{ 
@@ -35,7 +35,7 @@ export const connectToSocket = (server)=>{
             //Add this user (socket.id) to the room
             connections[path].push(socket.id);
 
-             //Track the time this user connected
+            //Track the time this user connected
             timeOnline[socket.id] =  new Date();
             
             //Notify everyone in the room that a new user(socket.id) joined
@@ -57,12 +57,11 @@ export const connectToSocket = (server)=>{
         })
 
         //for msg
-        socket.on("signal", (toId, message)=>{
+        socket.on("signal", (toId, message)=> {
             io.to(toId).emit("signal", socket.id, message);
         })
 
-
-        socket.on("chat-message", (data, sender)=>{
+        socket.on("chat-message", (data, sender)=> {
 
             //Object.entries(connections) → gives [roomKey, roomValue] pairs.
             // let matchingRoom = "";
@@ -88,7 +87,6 @@ export const connectToSocket = (server)=>{
             //     return newAccumulator;
             // }, initialValue);
 
-            
             //push the message to the correct room and broadcast it only to sockets in that room
             if (isFound) {
 
@@ -99,7 +97,7 @@ export const connectToSocket = (server)=>{
                 messages[matchingRoom].push({
                     "data": data,                     // message content
                     "sender": sender,                 // username
-                    "socket-id-sender": socket.id   // unique ID of sender's socket
+                    "socket-id-sender": socket.id     // unique ID of sender's socket
                 });
 
                 // 2. Broadcast to everyone in the room
@@ -117,7 +115,7 @@ export const connectToSocket = (server)=>{
 
         })
 
-        socket.on("disconnect", ()=>{
+        socket.on("disconnect", ()=> {
             const disconnectTime = new Date();
 
             // Calculate the time difference (optional, if you track online duration)
@@ -143,6 +141,8 @@ export const connectToSocket = (server)=>{
                     }
                     if (connections[roomKey].length === 0) {
                         delete connections[roomKey];
+                        // Optional: clear message history when room is empty
+                        delete messages[roomKey];
                     }
 
                     // 3 Clean up time tracking
@@ -155,9 +155,6 @@ export const connectToSocket = (server)=>{
         })
 
     })
-
-
-
 
     return io;
 }

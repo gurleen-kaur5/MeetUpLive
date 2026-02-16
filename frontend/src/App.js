@@ -1,9 +1,11 @@
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
-import { AuthProvider } from "./contexts/AuthContext.jsx";
-import Authentication from './pages/Authentication.jsx';
-import LandingPage from './pages/LandingPage.jsx';
-import VideoMeet from "./pages/VideoMeet.jsx";
+import { AuthProvider } from './contexts/AuthContext';
+import Authentication from './pages/Authentication';
+import History from './pages/History';
+import HomeComponent from './pages/Home';
+import LandingPage from './pages/LandingPage';
+import VideoMeetComponent from './pages/VideoMeet';
 
 function App() {
   return (
@@ -11,9 +13,13 @@ function App() {
       <Router>
         <AuthProvider>
         <Routes>
-          <Route path="/" element={<LandingPage/>} />
-          <Route path="/auth" element={<Authentication/>}/>
-          <Route path='/:url' element={<VideoMeet />} />
+          <Route path='/' element={<LandingPage />} />
+
+            <Route path='/auth' element={<Authentication />} />
+
+            <Route path='/home's element={<HomeComponent />} />
+            <Route path='/history' element={<History />} />
+            <Route path='/:url' element={<VideoMeetComponent />} />
         </Routes>
         </AuthProvider>
       </Router>

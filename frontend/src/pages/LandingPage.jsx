@@ -1,8 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from 'react-router-dom';
 import "../App.css";
 
 
+
+
+
 export default function LandingPage(){
+        const router = useNavigate();
+
     return (
         <div className="landingPageContainer">
             <nav>
@@ -11,8 +16,16 @@ export default function LandingPage(){
                 </div>
                 <div className="navList">
                     <p>Join as Guest</p>
-                    <p>Register</p>
-                    <div role="button"><p>Login</p></div>
+                    <p onClick={() => {
+                        router("/auth")
+
+                    }}>Register</p>
+                    <div onClick={() => {
+                        router("/auth")
+
+                    }} role='button'>
+                        <p>Login</p>
+                    </div>
                 </div>
             </nav>
 

@@ -10,132 +10,95 @@ import TextField from '@mui/material/TextField';
 import React from 'react';
 import { AuthContext } from '../contexts/AuthContext';
 
-//some personalisations
+// Custom theme with colors and typography
 const defaultTheme = createTheme({
   palette: {
-    primary: {
-      main: "#8ca9f8",   // your custom color
-    },
-    text: {
-      // primary: "#000000",  // default text
-      primary: "#6b7280", // custom gray
-    },
-  },typography: {
-    fontFamily: [
-      "Roboto", // fallback
-      "Merriweather",
-      "serif",
-    ].join(","),
-    h1: {
-      fontFamily: "Merriweather, serif",
-      fontWeight: 700,
-    },
-    h2: {
-      fontFamily: "Merriweather, serif",
-      fontWeight: 700,
-    },
-    h3: {
-      fontFamily: "Merriweather, serif",
-      fontWeight: 700,
-    },
-    button: {
-      fontFamily: "Merriweather, serif",
-      fontWeight: 700,
-      textTransform: "none", // keep original casing (no ALL CAPS)
-    },
+    primary: { main: "#8ca9f8" },
+    text: { primary: "#6b7280" }
   },
+  typography: {
+    fontFamily: ["Roboto", "Merriweather", "serif"].join(","),
+    h1: { fontFamily: "Merriweather, serif", fontWeight: 700 },
+    h2: { fontFamily: "Merriweather, serif", fontWeight: 700 },
+    h3: { fontFamily: "Merriweather, serif", fontWeight: 700 },
+    button: { fontFamily: "Merriweather, serif", fontWeight: 700, textTransform: "none" }
+  }
 });
 
 export default function Authentication() {
-  
-  const [username, setUsername] = React.useState();
-  const [name, setName] = React.useState();
-  const [email, setEmail] = React.useState();
-  const [password, setPassword] = React.useState();
-  //form State:0 login , 1 sign up
-  const[formState, setFormState] = React.useState(0);
-
-  const[error, setError] = React.useState();
-  const[message, setMessage] = React.useState();
+  // Form state
+  const [username, setUsername] = React.useState("");
+  const [name, setName] = React.useState("");
+  // const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [formState, setFormState] = React.useState(0); // 0 = login, 1 = signup
+  const [error, setError] = React.useState("");
+  const [message, setMessage] = React.useState("");
   const [open, setOpen] = React.useState(false);
 
-   const { handleRegister, handleLogin } = React.useContext(AuthContext);
+  // Auth functions from context
+  const { handleRegister, handleLogin } = React.useContext(AuthContext);
 
-    let handleAuth = async () => {
-        try {
-            if (formState === 0) {
+  // Handle login/signup
+  const handleAuth = async () => {
+    try {
+      if (formState === 0) {
+        // LOGIN
+        await handleLogin(username, password);
+      }
+      if (formState === 1) {
+        // SIGNUP
+        const result = await handleRegister(name, username, password);
+        console.log(result);
 
-              let result = await handleLogin(username, password)
-              console.log(result);
-
-            }
-            if (formState === 1) {
-                let result = await handleRegister(name, username, email,password);
-                console.log(result);
-                setEmail("")
-                setUsername("");
-                setName("")
-                setPassword("")
-                setError("")
-                setFormState(0)
-                setMessage(result);
-                setOpen(true);
-                
-                
-            }
-        } catch (err) {
-
-            console.log(err);
-            let message = "Something went wrong";
-           if (err.response && err.response.data && err.response.data.message) {
-                message = err.response.data.message;
-            } else if (err.message) {
-                message = err.message; // fallback to generic JS error
-            }
-            setError(message);
-        }
+        // Clear form after signup
+        setName(""); setUsername(""); setPassword("");
+        setError(""); setFormState(0); setMessage(result); setOpen(true);
+      }
+    } catch (err) {
+      console.error(err);
+      let message = "Something went wrong";
+      if (err.response && err.response.data && err.response.data.message) {
+        message = err.response.data.message;
+      } else if (err.message) {
+        message = err.message;
+      }
+      setError(message);
     }
-
+  };
 
   return (
     <ThemeProvider theme={defaultTheme}>
       <Container component="main" maxWidth="xs">
         <CssBaseline />
-        <Box
-          sx={{
-            marginTop: 8,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
-          {/* Icon */}
+        <Box sx={{ marginTop: 8, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          {/* Avatar icon */}
           <Avatar sx={{ m: 1, bgcolor: '#8ca9f8' }}>
             <LockOutlinedIcon />
           </Avatar>
-<br />
+          <br />
 
-          <div >
-            <Button variant={formState===0?"contained":""}  onClick={()=> setFormState(0)}>Sign In</Button>
-            <Button variant={formState===1?"contained":""}  onClick={()=> setFormState(1)}>Sign Up</Button>
+          {/* Form state toggle buttons */}
+          <div>
+            <Button variant={formState === 0 ? "contained" : ""} onClick={() => setFormState(0)}>Sign In</Button>
+            <Button variant={formState === 1 ? "contained" : ""} onClick={() => setFormState(1)}>Sign Up</Button>
           </div>
-<br />
+          <br />
 
           {/* Form */}
           <Box component="form" noValidate sx={{ mt: 1 }}>
-            {formState===1?
+            {formState === 1 && (
               <TextField
                 margin="normal"
                 required
                 fullWidth
                 id="fullname"
-                label="Fullname"
+                label="Full Name"
                 name="fullname"
                 value={name}
-                onChange={(e)=> setName(e.target.value)}
-               
-              />              
-            : <></>}     
+                onChange={(e) => setName(e.target.value)}
+              />
+            )}
             <TextField
               margin="normal"
               required
@@ -144,52 +107,41 @@ export default function Authentication() {
               label="Username"
               name="username"
               value={username}
-              onChange={(e)=> setUsername(e.target.value)}
-             
+              onChange={(e) => setUsername(e.target.value)}
             />
-            {formState===1? 
-            <TextField
-                margin="normal"
-                required
-                fullWidth
-                id="email"
-                label="Email Address"
-                name="email"
-                value={email}
-                onChange={(e)=> setEmail(e.target.value)}
-       
-              />:<></>}
             <TextField
               margin="normal"
               required
               fullWidth
               name="password"
-              label="Password" 
+              label="Password"
               type="password"
               id="password"
               value={password}
-              onChange={(e)=> setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
             />
-            <p style={{color:"red"}}> {error} </p>
+            <p style={{ color: "red" }}>{error}</p>
+
             <Button
-        
               type="button"
               fullWidth
               variant="contained"
               sx={{ mt: 3, mb: 2 }}
-               onClick={handleAuth}
+              onClick={handleAuth}
             >
-              {formState===0?"Login": "Register"}
+              {formState === 0 ? "Login" : "Register"}
             </Button>
           </Box>
         </Box>
       </Container>
-          <Snackbar
 
-                open={open}
-                autoHideDuration={4000}
-                message={message}
-            />
+      {/* Snackbar for messages */}
+      <Snackbar
+        open={open}
+        autoHideDuration={4000}
+        message={message}
+        onClose={() => setOpen(false)}
+      />
     </ThemeProvider>
   );
 }

@@ -86,6 +86,23 @@ export default function VideoMeet(){
 
     // }
 
+        useEffect(() => {
+        console.log("HELLO")
+        getPermissions();
+
+    })
+
+    // let getDislayMedia = () => {
+    //     if (screen) {
+    //         if (navigator.mediaDevices.getDisplayMedia) {
+    //             navigator.mediaDevices.getDisplayMedia({ video: true, audio: true })
+    //                 .then(getDislayMediaSuccess)
+    //                 .then((stream) => { })
+    //                 .catch((e) => console.log(e))
+    //         }
+    //     }
+    // }
+
      const getPermissions = async () => {
         try {
             //navigator.mediaDevices → browser API that gives access to connected media devices
